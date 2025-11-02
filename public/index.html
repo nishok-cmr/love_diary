@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Diary</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Heart Menu Button -->
+    <button id="menuBtn" class="menu-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </button>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Our Diary</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" data-page="home" class="nav-link active">
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="#" data-page="diary" class="nav-link">
+                <span class="nav-icon">📖</span>
+                <span>Diary</span>
+            </a>
+            <a href="#" data-page="profile" class="nav-link">
+                <span class="nav-icon">👤</span>
+                <span>Profile</span>
+            </a>
+            <a href="#" id="logoutBtn" class="nav-link">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Main Container -->
+    <div id="mainContainer" class="main-container">
+        <!-- Signup Page -->
+        <div id="signupPage" class="page-container active">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h1 class="auth-title">Start Your Journey Together</h1>
+                    <p class="auth-subtitle">Create your shared diary</p>
+                    
+                    <form id="signupForm" class="auth-form">
+                        <div class="form-section">
+                            <h3 class="section-title">Couple Information</h3>
+                            <div class="form-group">
+                                <label>Couple Name</label>
+                                <input type="text" id="coupleName" placeholder="e.g., John & Jane" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">Partner 1</h3>
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="username1" placeholder="Username" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="email1" placeholder="Email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="password1" placeholder="Password" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="section-title">Partner 2</h3>
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="username2" placeholder="Username" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="email2" placeholder="Email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="password2" placeholder="Password" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Create Our Diary</button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Already have an account? <a href="#" id="goToLogin">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="loginPage" class="page-container">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h1 class="auth-title">Welcome Back</h1>
+                    <p class="auth-subtitle">Continue your story</p>
+                    
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label>Email or Username</label>
+                            <input type="text" id="loginIdentifier" placeholder="Email or Username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" placeholder="Password" required>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Don't have an account? <a href="#" id="goToSignup">Sign up here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Page -->
+        <div id="homePage" class="page-container">
+            <div class="home-content">
+                <div class="welcome-section">
+                    <h1 class="welcome-title">Welcome Back, <span id="welcomeUser"></span>!</h1>
+                    <div class="quote-container">
+                        <p id="typedQuote" class="typed-quote"></p>
+                    </div>
+                </div>
+                <div class="home-illustration">
+                    <div class="heart-animation">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diary Page -->
+        <div id="diaryPage" class="page-container">
+            <div class="diary-header">
+                <h1 class="diary-title">Our Memories</h1>
+                <button id="createMemoryBtn" class="btn-create">
+                    <span>+</span> New Memory
+                </button>
+            </div>
+            <div id="memoriesContainer" class="memories-container"></div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page-container">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-picture-section">
+                        <div class="profile-picture" id="profilePictureDisplay">
+                            <span class="profile-initial" id="profileInitial"></span>
+                            <img id="profileImage" style="display: none;">
+                        </div>
+                        <button id="changeProfilePicBtn" class="btn-secondary">Change Picture</button>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileUsername"></h2>
+                        <p id="profileEmail"></p>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <div class="profile-section">
+                        <h3>Couple Name</h3>
+                        <p id="profileCoupleName"></p>
+                        <button class="btn-edit" data-edit="coupleName">Edit</button>
+                    </div>
+                    <div class="profile-section">
+                        <h3>Username</h3>
+                        <p id="profileUsernameDisplay"></p>
+                        <button class="btn-edit" data-edit="username">Edit</button>
+                    </div>
+                    <div class="profile-section">
+                        <h3>Password</h3>
+                        <p>••••••••</p>
+                        <button class="btn-edit" data-edit="password">Change</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create/Edit Memory Modal -->
+    <div id="memoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="memoryModalTitle">Create Memory</h2>
+                <button class="modal-close" id="closeMemoryModal">&times;</button>
+            </div>
+            <form id="memoryForm" class="modal-form">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="memoryDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Memory</label>
+                    <textarea id="memoryContent" rows="6" placeholder="Write your memory here..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Add Images (Optional)</label>
+                    <input type="file" id="memoryImages" accept="image/*" multiple>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelMemoryBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Memory</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Memory Modal -->
+    <div id="viewMemoryModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="viewMemoryDate"></h2>
+                <button class="modal-close" id="closeViewMemoryModal">&times;</button>
+            </div>
+            <div id="viewMemoryContent" class="view-memory-content"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn-primary" id="addEntryBtn">Add Your Memory</button>
+                <button type="button" class="btn-secondary" id="closeViewBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="editProfileTitle">Edit Profile</h2>
+                <button class="modal-close" id="closeEditProfileModal">&times;</button>
+            </div>
+            <form id="editProfileForm" class="modal-form">
+                <div class="form-group" id="editFieldContainer"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelEditBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Picture Upload Modal -->
+    <div id="profilePicModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Change Profile Picture</h2>
+                <button class="modal-close" id="closeProfilePicModal">&times;</button>
+            </div>
+            <form id="profilePicForm" class="modal-form">
+                <div class="form-group">
+                    <label>Choose Image</label>
+                    <input type="file" id="profilePicInput" accept="image/*" required>
+                    <div id="profilePicPreview" class="image-preview"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelProfilePicBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div id="imageViewerModal" class="modal image-viewer-modal">
+        <div class="modal-content image-viewer-content">
+            <button class="modal-close" id="closeImageViewer">&times;</button>
+            <img id="viewerImage" src="" alt="Full size image">
+            <a id="downloadImageBtn" class="btn-download" download>Download</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
