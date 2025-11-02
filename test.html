@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diary App Test</title>
+</head>
+<body>
+    <h1>Diary App API Test</h1>
+    <button onclick="testSignup()">Test Signup</button>
+    <button onclick="testLogin()">Test Login</button>
+    <button onclick="testMemory()">Test Memory Creation</button>
+    <div id="results"></div>
+
+    <script>
+        async function testSignup() {
+            try {
+                const response = await fetch('http://localhost:3002/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        coupleName: 'Test Couple',
+                        username1: 'user1',
+                        email1: 'user1@test.com',
+                        password1: 'pass123',
+                        username2: 'user2',
+                        email2: 'user2@test.com',
+                        password2: 'pass123'
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('results').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('results').innerHTML = '<pre>Error: ' + error.message + '</pre>';
+            }
+        }
+
+        async function testLogin() {
+            try {
+                const response = await fetch('http://localhost:3002/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        identifier: 'user1',
+                        password: 'pass123'
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('results').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('results').innerHTML = '<pre>Error: ' + error.message + '</pre>';
+            }
+        }
+
+        async function testMemory() {
+            try {
+                const formData = new FormData();
+                formData.append('coupleId', '1');
+                formData.append('userId', '1');
+                formData.append('memoryDate', '2025-11-01');
+                formData.append('content', 'Test memory content');
+                
+                const response = await fetch('http://localhost:3002/api/memories', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                document.getElementById('results').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('results').innerHTML = '<pre>Error: ' + error.message + '</pre>';
+            }
+        }
+    </script>
+</body>
+</html>
